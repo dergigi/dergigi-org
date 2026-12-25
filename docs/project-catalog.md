@@ -1,6 +1,6 @@
 # Curated software directory
 
-`data/projects.json` contains the public software selection for `/projects`: four additional apps and three games, grouped only as Apps and Games. The original public `projects.md` catalog informed the initial entries; this page is no longer an exhaustive catalog.
+`data/projects.json` contains the public software selection for `/projects`: two apps, two services, and three games. The original public `projects.md` catalog informed the initial entries; this page is no longer an exhaustive catalog.
 
 Books, education, podcasts, sites, miscellaneous code, contributions, and experimental/archived projects are outside this page’s scope. Experimental projects stay out of public directory data. The homepage retains its Podcast and About sections. Other repositories are not modified.
 
@@ -10,6 +10,6 @@ Preserve each selected product’s verified URL and concise description. Categor
 
 ## Routing and verification
 
-Feather, Goop, Boris, and ants remain on the homepage only. The directory Apps category contains Castr.me, GM Gallery, njump.to, and VibeLine.
+Feather, Goop, Boris, and ants remain on the homepage only. Apps contains GM Gallery and VibeLine. Services contains Castr.me and njump.to.
 
-The homepage About section’s “More projects” link points to `/projects`; Games in both main menus links to `/projects#games`. The category index contains only Apps and Games. `scripts/check-projects.mjs` verifies the seven entries, category order, exclusions, links, direct load, refresh, and desktop/mobile navigation.
+The homepage About section’s “More projects” link points to `/projects`; Games in both main menus links to `/projects#games`. The category index contains Apps, Services, and Games. `scripts/check-projects.mjs` verifies the seven entries, category order, exclusions, links, direct load, refresh, and desktop/mobile navigation.

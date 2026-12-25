@@ -2,7 +2,24 @@
   {
     "id": "apps",
     "title": "Apps",
-    "description": "Clients, tools, and services for Nostr.",
+    "description": "Tools for browsing photos and organizing voice memos.",
+    "projects": [
+      {
+        "name": "GM Gallery",
+        "url": "https://gm.dergigi.com/",
+        "description": "An image gallery of daily GM posts, with support for other Nostr profiles."
+      },
+      {
+        "name": "VibeLine",
+        "url": "https://github.com/dergigi/vibeline",
+        "description": "Transcribe voice memos and turn them into notes, summaries, and drafts."
+      }
+    ]
+  },
+  {
+    "id": "services",
+    "title": "Services",
+    "description": "Podcast feeds and shareable links for Nostr.",
     "projects": [
       {
         "name": "Castr.me",
@@ -10,19 +27,9 @@
         "description": "Turn audio and video posts on Nostr into Podcasting 2.0 feeds."
       },
       {
-        "name": "GM Gallery",
-        "url": "https://gm.dergigi.com/",
-        "description": "An image gallery of daily GM posts, with support for other Nostr profiles."
-      },
-      {
         "name": "njump.to",
         "url": "https://njump.to/",
         "description": "Open Nostr profiles and events through a randomly selected njump mirror."
-      },
-      {
-        "name": "VibeLine",
-        "url": "https://github.com/dergigi/vibeline",
-        "description": "Transcribe voice memos and turn them into notes, summaries, and drafts."
       }
     ]
   },

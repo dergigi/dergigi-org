@@ -34,13 +34,14 @@ try {
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
     assert.equal(await page.locator(selector).getAttribute('content'), 'More projects — dergigi');
   }
-  assert.deepEqual(await page.locator('#apps .directory-list a').allTextContents(), ['Castr.me', 'GM Gallery', 'njump.to', 'VibeLine']);
+  assert.deepEqual(await page.locator('#apps .directory-list a').allTextContents(), ['GM Gallery', 'VibeLine']);
+  assert.deepEqual(await page.locator('#services .directory-list a').allTextContents(), ['Castr.me', 'njump.to']);
   for (const name of ['Feather', 'Goop', 'Boris', 'ants']) {
     assert.equal(await page.locator('.directory-list').getByRole('link', { name, exact: true }).count(), 0);
   }
 
-  assert.deepEqual(await page.locator('.directory-section').evaluateAll(sections => sections.map(s => s.id)), ['apps', 'games']);
-  assert.deepEqual(await page.getByRole('navigation', { name: 'Project categories' }).locator('a').allTextContents(), ['Apps', 'Games']);
+  assert.deepEqual(await page.locator('.directory-section').evaluateAll(sections => sections.map(s => s.id)), ['apps', 'services', 'games']);
+  assert.deepEqual(await page.getByRole('navigation', { name: 'Project categories' }).locator('a').allTextContents(), ['Apps', 'Services', 'Games']);
   for (const name of ['Dear Nostr', 'Lookmarks', 'Bubbles', 'Purple Tree', 'Graph Hopper', 'Columns', 'Flower Wall', 'The Bitcoin Times', 'Citadel21', '21ism', 'Reckless VR', 'Human B', 'Sentinel for iOS', 'Bitcoin Improvement Proposals']) {
     assert.equal(await page.locator('main').getByRole('link', { name, exact: true }).count(), 0);
   }
@@ -77,5 +78,5 @@ try {
   await page.locator('#games').scrollIntoViewIfNeeded();
   await page.locator('#games').screenshot({ path: '/tmp/directory-games-mobile.png' });
   assert.deepEqual(errors, []);
-  console.log('Verified both pages: 7 entries, 2 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
+  console.log('Verified both pages: 7 entries, 3 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
 } finally { await browser.close(); }

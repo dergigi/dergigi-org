@@ -7,8 +7,8 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 let head = home.match(/<head>[\s\S]*?<\/head>/)[0]
   .replaceAll('dergigi — Small apps for a new world', 'More projects — dergigi')
   .replaceAll('https://dergigi.org/"', 'https://dergigi.org/projects"')
-  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, and ants — independent, open-source apps by dergigi, built on Nostr.', 'More apps and games by Gigi: Castr.me, GM Gallery, njump.to, VibeLine, Fly Pingu Fly, Unicorn vs Snakes, and Pegasus.')
-  .replaceAll('Feather, Goop, Boris, and ants. Small apps for a new world.', 'Explore more apps and games by Gigi, beyond the homepage showcase.');
+  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, and ants — independent, open-source apps by dergigi, built on Nostr.', 'More apps, services, and games by Gigi: Castr.me, GM Gallery, njump.to, VibeLine, Fly Pingu Fly, Unicorn vs Snakes, and Pegasus.')
+  .replaceAll('Feather, Goop, Boris, and ants. Small apps for a new world.', 'Explore more apps, services, and games by Gigi.');
 const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replace('href="#"', 'href="/"')
   .replace('class="nav-active" ', '')
@@ -39,7 +39,7 @@ ${head}
   <main class="wrap" id="directory">
     <div class="directory-intro">
       <h1>More projects</h1>
-      <p>More apps and games I’ve built, beyond the homepage showcase.</p>
+      <p>More apps, services, and games I’ve built.</p>
       <nav class="directory-index" aria-label="Project categories">
         ${catalog.map(c => `<a href="#${escape(c.id)}">${escape(c.title)}</a>`).join('\n        ')}
       </nav>

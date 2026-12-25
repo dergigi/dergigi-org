@@ -69,7 +69,7 @@ Website code is [MIT licensed](LICENSE). Original writing and artwork by Gigi ar
 
 ## Project directory
 
-`/projects` presents four additional apps and three games, under “More projects”, without repeating the four homepage apps. It is a static directory generated from `data/projects.json` by `scripts/generate-projects.mjs`. `npm run dev` and `npm run build` generate it automatically. After editing catalog data during a dev session, rerun `node scripts/generate-projects.mjs`. The generator reuses the homepage head, header, and footer; the directory does not load homepage-only audio or animation code.
+`/projects` presents two additional apps, two services, and three games without repeating the four homepage apps. It is a static directory generated from `data/projects.json` by `scripts/generate-projects.mjs`. `npm run dev` and `npm run build` generate it automatically. After editing catalog data during a dev session, rerun `node scripts/generate-projects.mjs`. The generator reuses the homepage head, header, and footer; the directory does not load homepage-only audio or animation code.
 
 Vite builds both pages. Vercel's `cleanUrls` serves `projects.html` at `/projects`; the Vite config provides the same route in development and preview. Scope and maintenance guidance are documented in [docs/project-catalog.md](docs/project-catalog.md).
 
