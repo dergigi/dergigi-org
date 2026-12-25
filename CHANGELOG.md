@@ -18,6 +18,8 @@ and versioned releases follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Changed
 
+- Replace the njump.to artwork on `/projects` with the approved Fork logo.
+
 - Group GM Gallery and the restored Dear Nostr under “Little nostr things”. Move VibeLine to Tools and remove the empty Apps category.
 
 - Redesign More projects with clickable app artwork, service illustrations, and game previews.

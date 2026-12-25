@@ -42,10 +42,7 @@ function artwork(key) {
     <path d="M37 87l7-25q6-5 12 0l7 25" fill="currentColor"/>
     <path d="M34 59a23 23 0 1 1 32 0 M24 70a38 38 0 1 1 52 0"/>
   </svg>`;
-  if (key === 'jump') return `<svg viewBox="0 0 100 100">
-    <ellipse cx="50" cy="50" rx="20" ry="38" transform="rotate(32 50 50)"/>
-    <path d="M8 50h76m-14-14 14 14-14 14"/>
-  </svg>`;
+  if (key === 'jump') return `<img src="/images/projects/04-fork.svg" alt="" />`;
   return `<img src="/images/projects/${escape(key)}.png" alt="" />`;
 }
 

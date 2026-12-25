@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Fork — one incoming link and a choice of routes</title>
+  <path id="alternate" stroke="#0093b8" stroke-width="9" fill="none" d="M10 32C30 32 25 50 46 50"/>
+  <circle id="mirror" cx="51" cy="50" r="9" fill="#0093b8"/>
+  <path id="route" stroke="#2676ab" stroke-width="10" fill="none" d="M2 32H10C31 32 24 14 46 14"/>
+  <path id="exit" fill="#2676ab" d="M40 1 62 14 40 28Z"/>
+</svg>
