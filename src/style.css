@@ -1629,9 +1629,8 @@ footer .license-link:hover { text-decoration: underline; }
 .about-copy .all-projects-link { color: #286f98; }
 .directory-intro {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 20px;
   padding: clamp(36px, 5vw, 72px) 0 0;
 }
@@ -1642,11 +1641,21 @@ footer .license-link:hover { text-decoration: underline; }
   letter-spacing: -.045em;
 }
 .directory-intro h1 { font-size: clamp(39px, 6vw, 80px); line-height: 1.15; }
-.directory-index { gap: 26px; font-size: 15px; }
+.directory-intro p, .directory-lead {
+  max-width: 52ch;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.directory-intro p { margin: 0; font-size: clamp(17px, 1.5vw, 20px); }
+.directory-lead { margin: 0 0 22px; color: #605e66; }
+.directory-index { flex-wrap: wrap; gap: 0 26px; font-size: 15px; }
+@media (max-width: 440px) {
+  .directory-index { display: grid; grid-template-columns: repeat(2, max-content); }
+}
 .directory-index a { color: #286f98; padding-block: 8px; }
 .directory-index a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .directory-section { margin: 52px 0 76px; }
-.directory-section h2 { font-size: 32px; margin-bottom: 20px; }
+.directory-section h2 { font-size: 32px; margin-bottom: 8px; }
 .directory-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1666,7 +1675,7 @@ footer .license-link:hover { text-decoration: underline; }
 :is(#little-nostr-things, #tools) li { border-radius: 18px; background: #171721; color: white; }
 :is(#little-nostr-things, #tools) .project-art { aspect-ratio: 2; }
 :is(#little-nostr-things, #tools) .project-caption { padding: 18px 7% 32px; }
-:is(#little-nostr-things, #tools) p { opacity: .84; }
+:is(#little-nostr-things, #tools) .project-caption p { opacity: .84; }
 :is(#little-nostr-things, #tools) .showcase-gm-gallery { background: #090909; }
 .showcase-gm-gallery img { mask-image: linear-gradient(black 55%, transparent 98%); }
 :is(#little-nostr-things, #tools) .showcase-tape { background: #241e39; }
@@ -1718,7 +1727,7 @@ footer .license-link:hover { text-decoration: underline; }
 }
 @media (max-width: 760px) {
   .directory-section { margin: 36px 0 48px; }
-  .directory-section h2 { font-size: 27px; margin-bottom: 14px; }
+  .directory-section h2 { font-size: 27px; margin-bottom: 8px; }
   .directory-list, #little-nostr-things .directory-list, #games .directory-list { grid-template-columns: 1fr; }
   #services .project-art { flex-basis: min(24%, 112px); }
   :is(#little-nostr-things, #tools) .project-caption { padding: 8px 6% 24px; }

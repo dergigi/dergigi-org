@@ -52,6 +52,7 @@ function artwork(key) {
 const sections = catalog.map(category => `
     <section class="directory-section" id="${escape(category.id)}" aria-labelledby="${escape(category.id)}-title">
       <h2 id="${escape(category.id)}-title">${escape(category.title)}</h2>
+      <p class="directory-lead">${escape(category.description)}</p>
       <ul class="directory-list">
         ${category.projects.map(project => `<li class="showcase-${escape(project.art)}">
           <div class="project-art" aria-hidden="true">${artwork(project.art)}</div>
@@ -71,6 +72,7 @@ ${head}
   <main class="wrap" id="directory">
     <div class="directory-intro">
       <h1>More projects</h1>
+      <p>I like to go for walks. Sometimes I come home with a pocket full of voice memos. Sometimes my daughter has an idea for a game. That’s how you end up with a transcription tool and a ski-jumping penguin on the same page.</p>
       <nav class="directory-index" aria-label="Project categories">
         ${catalog.map(c => `<a href="#${escape(c.id)}">${escape(c.title)}</a>`).join('\n        ')}
       </nav>

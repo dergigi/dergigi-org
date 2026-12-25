@@ -9,6 +9,7 @@ and versioned releases follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
+- Personal introduction and category introductions on `/projects`, including the design credit for Fly Pingu Fly.
 - Observatory for Syncthing in the homepage Apps showcase with a public demo and install links.
 - nihao in “Little nostr things” on `/projects`.
 - FishyFishy in the homepage Apps showcase, with Zapstore, APK, and source links.

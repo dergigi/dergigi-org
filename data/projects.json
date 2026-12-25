@@ -2,7 +2,7 @@
   {
     "id": "little-nostr-things",
     "title": "Little nostr things",
-    "description": "Photos, letters, and identity on Nostr.",
+    "description": "What would your feed look like if you only saw the pictures people posted to say good morning?",
     "projects": [
       {
         "name": "GM Gallery",
@@ -27,7 +27,7 @@
   {
     "id": "tools",
     "title": "Tools",
-    "description": "Tools for working with voice memos.",
+    "description": "It’s easier to find that one sentence from a walk when you can search the words instead of replaying every memo.",
     "projects": [
       {
         "name": "VibeLine",
@@ -40,7 +40,7 @@
   {
     "id": "services",
     "title": "Services",
-    "description": "Podcast feeds and shareable links for Nostr.",
+    "description": "You can share a Nostr post with a friend who doesn’t use Nostr. All they need is a browser or a podcast player.",
     "projects": [
       {
         "name": "Castr.me",
@@ -59,12 +59,12 @@
   {
     "id": "games",
     "title": "Games",
-    "description": "Small games to play in your browser.",
+    "description": "My daughter came up with the idea for Fly Pingu Fly and designed the game.",
     "projects": [
       {
         "name": "Fly Pingu Fly",
         "url": "https://pingu.dergigi.com/",
-        "description": "A one-button penguin ski-jump game. Concept and game design by my daughter.",
+        "description": "A one-button penguin ski-jump game.",
         "art": "fly-pingu-fly"
       },
       {
