@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 410">
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#b5ecdf"/><stop offset="1" stop-color="#188c88"/>
+    </linearGradient>
+    <!-- Fish silhouette and eye from FishyFishy docs/icon.svg -->
+    <g id="fish">
+      <path fill="#F2C664" d="M24 54C34 30 63 28 78 49L94 36L90 69L77 59C62 81 34 77 24 54Z"/>
+      <circle fill="#143B3C" cx="41" cy="50" r="4"/>
+    </g>
+    <path id="kelp" d="M0 0Q-32-37-15-78T-25-152Q13-128 3-86T12 0"/>
+    <g id="plant">
+      <use xlink:href="#kelp"/><use xlink:href="#kelp" transform="rotate(32) scale(.8)"/>
+      <use xlink:href="#kelp" transform="rotate(-20) scale(.6)"/>
+    </g>
+  </defs>
+  <path fill="url(#sea)" d="M0 102Q130 144 289 72T600 73V420H0Z"/>
+  <path fill="#fff" opacity=".18" d="M277 78L68 381 337 56ZM360 50L191 410 399 40ZM421 38L304 410 439 35Z"/>
+  <path fill="#369991" d="M0 330Q130 247 278 327T540 228V410H0Z"/>
+  <use xlink:href="#plant" transform="translate(523 331) scale(-1.3 1.3)" fill="#23847c"/>
+  <use xlink:href="#plant" transform="translate(120 390) scale(.85)" fill="#217975"/>
+  <path fill="#126B65" d="M0 301Q56 305 88 365Q177 327 252 410Q303 346 407 353Q467 287 540 279V410H0Z"/>
+  <use xlink:href="#plant" transform="translate(441 397) scale(-.84 .84)" fill="#115958"/>
+  <use xlink:href="#fish" transform="translate(120 105) rotate(-8 117 108) scale(2)"/>
+  <use xlink:href="#fish" transform="translate(337 84) rotate(9 68 62) scale(1.15)"/>
+  <use xlink:href="#fish" transform="translate(306 204) rotate(-13 50 50) scale(.88)"/>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".68">
+    <circle cx="146" cy="200" r="6"/><circle cx="127" cy="169" r="10"/><circle cx="159" cy="142" r="4"/>
+    <circle cx="353" cy="128" r="4"/><circle cx="339" cy="104" r="7"/>
+  </g>
+</svg>
