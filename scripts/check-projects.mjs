@@ -16,15 +16,18 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.deepEqual(await menu.locator('a').evaluateAll(as => as.map(a => a.textContent.trim())), ['Apps', 'Games', 'Podcast', 'About', '']);
     const home = route === '/';
-    if (home) assert.deepEqual(await page.locator('#projects .product-copy h3').allTextContents(), ['Feather', 'Goop', 'Boris', 'ants', 'FishyFishy', 'Observatory for Syncthing']);
-    if (home) {
-      assert.deepEqual(await page.locator('#observatory a').evaluateAll(links => links.map(a => a.getAttribute('href'))), [
+    if (home) assert.deepEqual(await page.locator('#projects .product-copy h3').allTextContents(), ['Feather', 'Goop', 'Boris', 'ants']);
+    if (!home) {
+      assert.deepEqual(await page.locator('#apps h3').allTextContents(), ['FishyFishy', 'Observatory for Syncthing']);
+      assert.deepEqual(await page.locator('#apps h3 img').evaluateAll(images => images.map(i => i.getAttribute('src'))),
+        ['/images/fishyfishy-icon.png', '/images/observatory.svg']);
+      assert.deepEqual(await page.locator('#apps .showcase-observatory .app-links a').evaluateAll(links => links.map(a => a.getAttribute('href'))), [
         'https://github.com/dergigi/syncthing-observatory#install',
         'https://aur.archlinux.org/packages/syncthing-observatory',
         'https://github.com/dergigi/syncthing-observatory',
         '/images/observatory-demo.png',
       ]);
-      assert.deepEqual(await page.locator('#fishyfishy a').evaluateAll(links => links.map(a => a.href)), [
+      assert.deepEqual(await page.locator('#apps .showcase-fishyfishy .app-links a').evaluateAll(links => links.map(a => a.href)), [
         'https://zapstore.dev/apps/org.dergigi.fishyfishy',
         'https://github.com/dergigi/fishyfishy/releases/latest',
         'https://github.com/dergigi/fishyfishy',
@@ -32,8 +35,8 @@ try {
     }
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
       const description = await page.locator(selector).getAttribute('content');
-      assert.equal(description.includes('FishyFishy'), home);
-      assert.equal(description.includes('Observatory for Syncthing'), home);
+      assert.equal(description.includes('FishyFishy'), !home);
+      assert.equal(description.includes('Observatory for Syncthing'), !home);
       assert.doesNotMatch(description, /built on nostr/i);
     }
     assert.deepEqual(await menu.locator('a').evaluateAll(as => as.map(a => a.getAttribute('href'))), [home ? '#projects' : '/#projects', '/projects#games', home ? '#podcast' : '/#podcast', home ? '#about' : '/#about', 'https://ants.sh/p/dergigi.com']);
@@ -54,10 +57,17 @@ try {
     catalog.map(category => category.description));
   assert.match(await page.locator('#games .directory-lead').textContent(), /daughter.*Fly Pingu Fly.*designed/);
   assert.doesNotMatch(await page.locator('#games .directory-list').textContent(), /daughter/i);
-  assert.equal(await page.locator('.directory-list li').count(), 9);
-  await page.locator('.project-art img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  assert.equal(await page.locator('.directory-list li').count(), 11);
+  await page.locator('.project-art img, #apps h3 img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    for (const link of await page.locator('#apps .app-links a').all()) {
+      await link.scrollIntoViewIfNeeded();
+      assert.ok(await link.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === el;
+      }), 'App links should be independently clickable');
+    }
     for (const art of await page.locator('.project-art').all()) {
       await art.scrollIntoViewIfNeeded();
       assert.ok(await art.evaluate(el => {
@@ -73,16 +83,16 @@ try {
   }
   assert.deepEqual(await page.locator('#little-nostr-things .directory-list a').allTextContents(), ['GM Gallery', 'Dear Nostr', 'nihao']);
   assert.deepEqual(await page.locator('#tools .directory-list a').allTextContents(), ['VibeLine']);
-  for (const name of ['GM Gallery', 'Dear Nostr', 'nihao', 'VibeLine']) {
+  for (const name of ['FishyFishy', 'Observatory for Syncthing', 'GM Gallery', 'Dear Nostr', 'nihao', 'VibeLine']) {
     assert.equal(await page.locator('main').getByRole('link', { name, exact: true }).count(), 1);
   }
   assert.deepEqual(await page.locator('#services .directory-list a').allTextContents(), ['Castr.me', 'njump.to']);
-  for (const name of ['Feather', 'Goop', 'Boris', 'ants', 'FishyFishy', 'Observatory for Syncthing']) {
+  for (const name of ['Feather', 'Goop', 'Boris', 'ants']) {
     assert.equal(await page.locator('.directory-list').getByRole('link', { name, exact: true }).count(), 0);
   }
 
-  assert.deepEqual(await page.locator('.directory-section').evaluateAll(sections => sections.map(s => s.id)), ['little-nostr-things', 'tools', 'services', 'games']);
-  assert.deepEqual(await page.getByRole('navigation', { name: 'Project categories' }).locator('a').allTextContents(), ['Little nostr things', 'Tools', 'Services', 'Games']);
+  assert.deepEqual(await page.locator('.directory-section').evaluateAll(sections => sections.map(s => s.id)), ['apps', 'little-nostr-things', 'tools', 'services', 'games']);
+  assert.deepEqual(await page.getByRole('navigation', { name: 'Project categories' }).locator('a').allTextContents(), ['Apps', 'Little nostr things', 'Tools', 'Services', 'Games']);
   for (const name of ['Lookmarks', 'Bubbles', 'Purple Tree', 'Graph Hopper', 'Columns', 'Flower Wall', 'The Bitcoin Times', 'Citadel21', '21ism', 'Reckless VR', 'Human B', 'Sentinel for iOS', 'Bitcoin Improvement Proposals']) {
     assert.equal(await page.locator('main').getByRole('link', { name, exact: true }).count(), 0);
   }
@@ -119,5 +129,5 @@ try {
   await page.locator('#games').scrollIntoViewIfNeeded();
   await page.locator('#games').screenshot({ path: '/tmp/directory-games-mobile.png' });
   assert.deepEqual(errors, []);
-  console.log('Verified both pages: 9 entries, 4 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
+  console.log('Verified both pages: 11 entries, 5 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
 } finally { await browser.close(); }
