@@ -1756,3 +1756,35 @@ footer .license-link:hover { text-decoration: underline; }
     mask-image: none;
   }
 }
+
+.observatory {
+  --project-color: #42e0bf;
+  --project-hover: #86f1da;
+  --project-ink: #0c1923;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  margin-top: 22px;
+  background: #102636;
+  border-color: #24465b;
+  color: #fff;
+}
+.observatory .product-copy h3 {
+  font-size: clamp(26px, 4vw, 39px);
+  text-wrap: balance;
+}
+.observatory .product-copy p,
+.observatory .source-link { color: #cfeeff; }
+.observatory .screenshot-link { margin: 32px 32px 32px 0; }
+.observatory .screenshot-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 26px #050f1a66;
+}
+@media (max-width: 850px) {
+  .observatory { grid-template-columns: minmax(0, 1fr); }
+  .observatory .product-copy p { max-width: none; }
+  .observatory .screenshot-link { margin: 0 28px 28px; }
+}

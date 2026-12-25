@@ -10,6 +10,6 @@ Preserve each selected product’s verified URL and concise description. Categor
 
 ## Routing and verification
 
-Feather, Goop, Boris, ants, and FishyFishy remain on the homepage only. Little nostr things contains GM Gallery, Dear Nostr, and nihao. Tools contains VibeLine. Services contains Castr.me and njump.to.
+Feather, Goop, Boris, ants, FishyFishy, and Observatory for Syncthing remain on the homepage only. Little nostr things contains GM Gallery, Dear Nostr, and nihao. Tools contains VibeLine. Services contains Castr.me and njump.to.
 
 The homepage About section’s “More projects” link points to `/projects`; Games in both main menus links to `/projects#games`. The category index contains Little nostr things, Tools, Services, and Games. `scripts/check-projects.mjs` verifies the nine entries, category order, exclusions, links, direct load, refresh, and desktop/mobile navigation.

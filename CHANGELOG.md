@@ -9,6 +9,7 @@ and versioned releases follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
+- Observatory for Syncthing in the homepage Apps showcase with a public demo and install links.
 - nihao in “Little nostr things” on `/projects`.
 - FishyFishy in the homepage Apps showcase, with Zapstore, APK, and source links.
 - Public project directory at `/projects`, with nine projects across Little nostr things, Tools, Services, and Games.
