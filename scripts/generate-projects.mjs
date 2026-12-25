@@ -16,17 +16,30 @@ const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replaceAll('href="#podcast"', 'href="/#podcast"')
   .replaceAll('href="#about"', 'href="/#about"');
 const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0].replace('href="#"', 'href="/"');
+function artwork(key) {
+  if (key === 'tape') return `<div class="cassette"><i></i><i></i></div>`;
+  if (key === 'cast') return `<svg viewBox="0 0 100 100">
+    <circle cx="50" cy="42" r="9" fill="currentColor"/>
+    <path d="M37 87l7-25q6-5 12 0l7 25" fill="currentColor"/>
+    <path d="M34 59a23 23 0 1 1 32 0 M24 70a38 38 0 1 1 52 0"/>
+  </svg>`;
+  if (key === 'jump') return `<svg viewBox="0 0 100 100">
+    <ellipse cx="50" cy="50" rx="20" ry="38" transform="rotate(32 50 50)"/>
+    <path d="M8 50h76m-14-14 14 14-14 14"/>
+  </svg>`;
+  return `<img src="/images/projects/${escape(key)}.png" alt="" />`;
+}
+
 const sections = catalog.map(category => `
     <section class="directory-section" id="${escape(category.id)}" aria-labelledby="${escape(category.id)}-title">
-      <div class="directory-section-heading">
-        <h2 id="${escape(category.id)}-title">${escape(category.title)}</h2>
-        <p>${escape(category.description)}</p>
-      </div>
+      <h2 id="${escape(category.id)}-title">${escape(category.title)}</h2>
       <ul class="directory-list">
-        ${category.projects.map(project => `<li>
-          <h3><a href="${escape(project.url)}">${escape(project.name)}</a></h3>
-          <p>${escape(project.description)}</p>
-          ${project.note ? `<p class="directory-note">${escape(project.note)}</p>` : ''}
+        ${category.projects.map(project => `<li class="showcase-${escape(project.art)}">
+          <div class="project-art" aria-hidden="true">${artwork(project.art)}</div>
+          <div class="project-caption">
+            <h3><a href="${escape(project.url)}">${escape(project.name)}</a></h3>
+            <p>${escape(project.description)}</p>
+          </div>
         </li>`).join('\n        ')}
       </ul>
     </section>`).join('\n');
@@ -39,7 +52,6 @@ ${head}
   <main class="wrap" id="directory">
     <div class="directory-intro">
       <h1>More projects</h1>
-      <p>More apps, services, and games I’ve built.</p>
       <nav class="directory-index" aria-label="Project categories">
         ${catalog.map(c => `<a href="#${escape(c.id)}">${escape(c.title)}</a>`).join('\n        ')}
       </nav>

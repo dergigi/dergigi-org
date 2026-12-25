@@ -14,6 +14,8 @@ and versioned releases follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Changed
 
+- Redesign More projects with clickable app artwork, service illustrations, and game previews.
+
 - Move Castr.me and njump.to from Apps to Services in “More projects” and add a Services link to the category index.
 
 - Rename the About link and directory to “More projects,” including page titles and metadata.

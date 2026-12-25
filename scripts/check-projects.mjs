@@ -30,6 +30,18 @@ try {
   await page.reload();
   await page.getByRole('heading', { name: 'More projects', exact: true }).waitFor();
   assert.equal(await page.locator('.directory-list li').count(), 7);
+  await page.locator('.project-art img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const art of await page.locator('.project-art').all()) {
+      await art.scrollIntoViewIfNeeded();
+      assert.ok(await art.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        return hit?.closest('a') === el.closest('li').querySelector('a');
+      }), 'Artwork should open its project');
+    }
+  }
   assert.equal(await page.title(), 'More projects — dergigi');
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
     assert.equal(await page.locator(selector).getAttribute('content'), 'More projects — dergigi');

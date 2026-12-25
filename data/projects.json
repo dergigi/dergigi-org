@@ -7,12 +7,14 @@
       {
         "name": "GM Gallery",
         "url": "https://gm.dergigi.com/",
-        "description": "An image gallery of daily GM posts, with support for other Nostr profiles."
+        "description": "An image gallery of daily GM posts, with support for other Nostr profiles.",
+        "art": "gm-gallery"
       },
       {
         "name": "VibeLine",
         "url": "https://github.com/dergigi/vibeline",
-        "description": "Transcribe voice memos and turn them into notes, summaries, and drafts."
+        "description": "Transcribe voice memos and turn them into notes, summaries, and drafts.",
+        "art": "tape"
       }
     ]
   },
@@ -24,12 +26,14 @@
       {
         "name": "Castr.me",
         "url": "https://castr.me/",
-        "description": "Turn audio and video posts on Nostr into Podcasting 2.0 feeds."
+        "description": "Turn audio and video posts on Nostr into Podcasting 2.0 feeds.",
+        "art": "cast"
       },
       {
         "name": "njump.to",
         "url": "https://njump.to/",
-        "description": "Open Nostr profiles and events through a randomly selected njump mirror."
+        "description": "Open Nostr profiles and events through a randomly selected njump mirror.",
+        "art": "jump"
       }
     ]
   },
@@ -41,17 +45,20 @@
       {
         "name": "Fly Pingu Fly",
         "url": "https://pingu.dergigi.com/",
-        "description": "A one-button penguin ski-jump game. Concept and game design by my daughter."
+        "description": "A one-button penguin ski-jump game. Concept and game design by my daughter.",
+        "art": "fly-pingu-fly"
       },
       {
         "name": "Unicorn vs Snakes",
         "url": "https://unicorn.dergigi.com/",
-        "description": "Guide a unicorn through a pixel adventure to bring light back to the Rainbow Kingdom."
+        "description": "Guide a unicorn through a pixel adventure to bring light back to the Rainbow Kingdom.",
+        "art": "unicorn-vs-snakes"
       },
       {
         "name": "Pegasus",
         "url": "https://pegasus.dergigi.com/",
-        "description": "A unicorn adventure from the stables, across the mountains, to the unicorn queen."
+        "description": "A unicorn adventure from the stables, across the mountains, to the unicorn queen.",
+        "art": "willowbrook"
       }
     ]
   }
