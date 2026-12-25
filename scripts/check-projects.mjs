@@ -28,8 +28,18 @@ try {
   }
   await page.reload();
   await page.getByRole('heading', { name: 'All projects', exact: true }).waitFor();
-  assert.equal(await page.locator('.directory-list li').count(), 40);
+  assert.equal(await page.locator('.directory-list li').count(), 33);
   assert.equal(await page.locator('.directory-section').count(), 8);
+  assert.equal(await page.locator('.directory-section').last().getAttribute('id'), 'experimental-archived');
+  assert.equal(await page.locator('.directory-section').last().locator('h2').textContent(), 'Experimental / Archived');
+  for (const name of ['Dear Nostr', 'Lookmarks']) {
+    assert.equal(await page.locator('.directory-list').getByRole('link', { name, exact: true }).count(), 1);
+    assert.equal(await page.locator('#experimental-archived').getByRole('link', { name, exact: true }).count(), 1);
+  }
+  assert.equal(await page.locator('#contributions, a[href="#contributions"]').count(), 0);
+  for (const name of ['The Bitcoin Times', 'Citadel21', '21ism', 'Reckless VR', 'Human B', 'Sentinel for iOS', 'Bitcoin Improvement Proposals']) {
+    assert.equal(await page.locator('.directory-list').getByRole('link', { name, exact: true }).count(), 0);
+  }
   for (const category of catalog) {
     for (const project of category.projects) {
       assert.equal(await page.locator(`#${category.id} .directory-list`).getByRole('link', { name: project.name, exact: true }).getAttribute('href'), project.url);
@@ -63,5 +73,5 @@ try {
   await page.locator('#games').scrollIntoViewIfNeeded();
   await page.locator('#games').screenshot({ path: '/tmp/directory-games-mobile.png' });
   assert.deepEqual(errors, []);
-  console.log('Verified both pages: 40 entries, 8 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
+  console.log('Verified both pages: 33 entries, 8 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
 } finally { await browser.close(); }

@@ -7,8 +7,8 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 let head = home.match(/<head>[\s\S]*?<\/head>/)[0]
   .replaceAll('dergigi — Small apps for a new world', 'All projects — dergigi')
   .replaceAll('https://dergigi.org/"', 'https://dergigi.org/projects"')
-  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, and ants — independent, open-source apps by dergigi, built on Nostr.', 'Apps, games, books, podcasts, websites, and open-source contributions by Gigi.')
-  .replaceAll('Feather, Goop, Boris, and ants. Small apps for a new world.', 'Explore Gigi’s public projects: apps, games, books, podcasts, websites, and open-source contributions.');
+  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, and ants — independent, open-source apps by dergigi, built on Nostr.', 'Apps, games, books, podcasts, websites, and open-source projects by Gigi.')
+  .replaceAll('Feather, Goop, Boris, and ants. Small apps for a new world.', 'Explore Gigi’s public projects: apps, games, books, podcasts, websites, and open-source projects.');
 const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replace('href="#"', 'href="/"')
   .replace('class="nav-active" ', '')

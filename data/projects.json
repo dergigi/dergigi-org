@@ -30,19 +30,9 @@
         "description": "Turn audio and video posts on Nostr into Podcasting 2.0 feeds."
       },
       {
-        "name": "Dear Nostr",
-        "url": "https://www.dearnostr.com/",
-        "description": "Write and read posts addressed to the Nostr community."
-      },
-      {
         "name": "GM Gallery",
         "url": "https://gm.dergigi.com/",
         "description": "An image gallery of daily GM posts, with support for other Nostr profiles."
-      },
-      {
-        "name": "Lookmarks",
-        "url": "https://lookmarks.dergigi.com/",
-        "description": "Find posts people are bookmarking with eyes: 👀 reactions, replies, and quotes."
       },
       {
         "name": "njump.to",
@@ -217,46 +207,19 @@
     ]
   },
   {
-    "id": "contributions",
-    "title": "Contributions",
-    "description": "Publications, films, and open-source projects I contributed to.",
+    "id": "experimental-archived",
+    "title": "Experimental / Archived",
+    "description": "Experiments and earlier projects.",
     "projects": [
       {
-        "name": "The Bitcoin Times",
-        "url": "https://dergigi.com/2019/12/22/bitcoin-s-eternal-struggle/",
-        "description": "Essays on Bitcoin; I contributed to the second edition.",
-        "note": "Read my contribution, “Bitcoin’s Eternal Struggle.”"
+        "name": "Dear Nostr",
+        "url": "https://www.dearnostr.com/",
+        "description": "Write and read posts addressed to the Nostr community."
       },
       {
-        "name": "Citadel21",
-        "url": "https://www.citadel21.com/",
-        "description": "A Bitcoin cultural zine featuring my writing on optimism, identity, and pseudonymity."
-      },
-      {
-        "name": "21ism",
-        "url": "https://21ism.com/",
-        "description": "A Bitcoin art collective that featured my writing alongside visual and multimedia work."
-      },
-      {
-        "name": "Reckless VR",
-        "url": "https://dergigi.com/projects/#contribution-reckless-vr",
-        "description": "A Bitcoin gathering space in virtual reality, where I helped moderate sessions and document events.",
-        "note": "Historical contribution; read more in my original project catalog."
-      },
-      {
-        "name": "Human B",
-        "url": "https://humanb-film.com/",
-        "description": "A documentary by Aaron Mucke and Eva Mühlenbäumer, featuring my journey into Bitcoin."
-      },
-      {
-        "name": "Sentinel for iOS",
-        "url": "https://github.com/Samourai-Wallet/Sentinel-iOS/pull/11",
-        "description": "Tor and Dojo support contributed to the iOS Bitcoin watch-only wallet."
-      },
-      {
-        "name": "Bitcoin Improvement Proposals",
-        "url": "https://github.com/bitcoin/bips",
-        "description": "Corrections contributed to BIP 2, BIP 16, and BIP 69."
+        "name": "Lookmarks",
+        "url": "https://lookmarks.dergigi.com/",
+        "description": "Find posts people are bookmarking with eyes: 👀 reactions, replies, and quotes."
       }
     ]
   }
