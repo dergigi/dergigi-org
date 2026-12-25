@@ -1,5 +1,37 @@
 [
   {
+    "id": "apps",
+    "title": "Apps",
+    "description": "What was that fish? And which computer has a copy of the photos?",
+    "projects": [
+      {
+        "name": "FishyFishy",
+        "url": "https://zapstore.dev/apps/org.dergigi.fishyfishy",
+        "description": "Log your swims and identify 47 sea creatures in Madeira. An offline Android guide for kids and grown-ups in English, Portuguese, and German.",
+        "art": "fishyfishy",
+        "icon": "fishyfishy-icon.png",
+        "links": {
+          "Download APK": "https://github.com/dergigi/fishyfishy/releases/latest",
+          "GitHub": "https://github.com/dergigi/fishyfishy"
+        },
+        "primary": "Zapstore"
+      },
+      {
+        "name": "Observatory for Syncthing",
+        "url": "https://github.com/dergigi/syncthing-observatory#install",
+        "description": "See which devices have a copy of each folder, spot stalled transfers, and check for sync errors in a read-only dashboard.",
+        "art": "observatory",
+        "icon": "observatory.svg",
+        "links": {
+          "AUR": "https://aur.archlinux.org/packages/syncthing-observatory",
+          "GitHub": "https://github.com/dergigi/syncthing-observatory",
+          "Demo": "/images/observatory-demo.png"
+        },
+        "primary": "Homebrew"
+      }
+    ]
+  },
+  {
     "id": "little-nostr-things",
     "title": "Little nostr things",
     "description": "What would your feed look like if you only saw the pictures people posted to say good morning?",

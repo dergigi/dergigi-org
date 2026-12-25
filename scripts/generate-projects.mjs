@@ -7,8 +7,8 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 let head = home.match(/<head>[\s\S]*?<\/head>/)[0]
   .replaceAll('dergigi — Small apps for a new world', 'More projects — dergigi')
   .replaceAll('https://dergigi.org/"', 'https://dergigi.org/projects"')
-  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, ants, FishyFishy, and Observatory for Syncthing — independent, open-source apps by dergigi.', 'Explore GM Gallery, Dear Nostr, nihao, VibeLine, Castr.me, njump.to, and three browser games.')
-  .replaceAll('Feather, Goop, Boris, ants, FishyFishy, and Observatory for Syncthing. Small apps for a new world.', 'Explore Gigi’s Nostr projects, tools, services, and games.');
+  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, and ants — independent, open-source apps by dergigi.', 'Explore FishyFishy, Observatory for Syncthing, GM Gallery, Dear Nostr, nihao, VibeLine, Castr.me, njump.to, and three browser games.')
+  .replaceAll('Feather, Goop, Boris, and ants. Small apps for a new world.', 'Explore FishyFishy, Observatory for Syncthing, and Gigi’s Nostr projects, tools, services, and games.');
 const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replace('href="#"', 'href="/"')
   .replace('class="nav-active" ', '')
@@ -17,6 +17,8 @@ const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replaceAll('href="#about"', 'href="/#about"');
 const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0].replace('href="#"', 'href="/"');
 function artwork(key) {
+  if (key === 'fishyfishy') return '<img src="/images/fishyfishy-reef.svg" alt="" />';
+  if (key === 'observatory') return '<img src="/images/observatory-demo.png" alt="" />';
   if (key === 'terminal') return `<svg viewBox="0 0 300 210">
     <g transform="rotate(-6 150 105)">
       <rect x="30" y="33" width="240" height="144" rx="14" fill="#101825" stroke="#77d7bf" stroke-width="3"/>
@@ -46,6 +48,14 @@ function artwork(key) {
   return `<img src="/images/projects/${escape(key)}.png" alt="" />`;
 }
 
+function appLinks(project) {
+  if (!project.links) return '';
+  const links = { [project.primary]: project.url, ...project.links };
+  return `<div class="app-links">${Object.entries(links).map(([label, url]) =>
+    `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`
+  ).join('')}</div>`;
+}
+
 const sections = catalog.map(category => `
     <section class="directory-section" id="${escape(category.id)}" aria-labelledby="${escape(category.id)}-title">
       <h2 id="${escape(category.id)}-title">${escape(category.title)}</h2>
@@ -54,8 +64,9 @@ const sections = catalog.map(category => `
         ${category.projects.map(project => `<li class="showcase-${escape(project.art)}">
           <div class="project-art" aria-hidden="true">${artwork(project.art)}</div>
           <div class="project-caption">
-            <h3><a href="${escape(project.url)}">${escape(project.name)}</a></h3>
+            <h3>${project.icon ? `<img src="/images/${escape(project.icon)}" alt="" width="40" height="40" />` : ''}<a href="${escape(project.url)}">${escape(project.name)}</a></h3>
             <p>${escape(project.description)}</p>
+            ${appLinks(project)}
           </div>
         </li>`).join('\n        ')}
       </ul>
