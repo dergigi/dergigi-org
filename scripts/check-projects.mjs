@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from '@playwright/test';
+
+const base = process.env.TEST_URL || 'http://localhost:4174';
+const catalog = JSON.parse(await readFile(new URL('../data/projects.json', import.meta.url), 'utf8'));
+const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
+try {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const menu = page.getByRole('navigation', { name: 'Main navigation' });
+  for (const route of ['/', '/projects']) {
+    const response = await page.goto(`${base}${route}`);
+    assert.equal(response.status(), 200);
+    await page.evaluate(() => document.fonts.ready);
+    assert.deepEqual(await menu.locator('a').evaluateAll(as => as.map(a => a.textContent.trim())), ['Apps', 'Games', 'Podcast', 'About', '']);
+    const home = route === '/';
+    assert.deepEqual(await menu.locator('a').evaluateAll(as => as.map(a => a.getAttribute('href'))), [home ? '#projects' : '/#projects', '/projects#games', home ? '#podcast' : '/#podcast', home ? '#about' : '/#about', 'https://ants.sh/p/dergigi.com']);
+    for (const width of [1440, 1024, 768, 390, 375, 360, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Overflow: ${route} at ${width}`);
+      assert.ok(await page.evaluate(() => {
+        const name = document.querySelector('header .wordmark').getBoundingClientRect();
+        return document.querySelector('header nav').getBoundingClientRect().left - name.right >= 8;
+      }), `Header overlap: ${route} at ${width}`);
+    }
+  }
+  await page.reload();
+  await page.getByRole('heading', { name: 'All projects', exact: true }).waitFor();
+  assert.equal(await page.locator('.directory-list li').count(), 40);
+  assert.equal(await page.locator('.directory-section').count(), 8);
+  for (const category of catalog) {
+    for (const project of category.projects) {
+      assert.equal(await page.locator(`#${category.id} .directory-list`).getByRole('link', { name: project.name, exact: true }).getAttribute('href'), project.url);
+    }
+  }
+  assert.equal(await page.locator('.directory-list').getByRole('link', { name: /OpenSats|Sovereign Engineering/ }).count(), 0);
+  assert.deepEqual(await page.locator('#games .directory-list a').allTextContents(), ['Fly Pingu Fly', 'Unicorn vs Snakes', 'Pegasus']);
+  for (const category of catalog) {
+    await page.getByRole('navigation', { name: 'Project categories' }).getByRole('link', { name: category.title, exact: true }).click();
+    assert.equal(new URL(page.url()).hash, `#${category.id}`);
+  }
+  for (const [label, hash] of [['Apps', '#projects'], ['Podcast', '#podcast'], ['About', '#about']]) {
+    await page.goto(`${base}/projects`);
+    await menu.getByRole('link', { name: label, exact: true }).click();
+    await page.waitForURL(`${base}/${hash}`);
+    assert.equal(await page.locator(hash).count(), 1);
+  }
+  await page.locator('#about').getByRole('link', { name: 'All projects', exact: true }).click();
+  await page.waitForURL(`${base}/projects`);
+  for (const route of ['/', '/projects']) {
+    await page.goto(`${base}${route}`);
+    await menu.getByRole('link', { name: 'Games', exact: true }).click();
+    await page.waitForURL(`${base}/projects#games`);
+    assert.equal(await page.locator('#games .directory-list a').count(), 3);
+  }
+  await page.goto(`${base}/projects`);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.screenshot({ path: '/tmp/directory-desktop.png', fullPage: true });
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.screenshot({ path: '/tmp/directory-mobile.png' });
+  await page.locator('#games').scrollIntoViewIfNeeded();
+  await page.locator('#games').screenshot({ path: '/tmp/directory-games-mobile.png' });
+  assert.deepEqual(errors, []);
+  console.log('Verified both pages: 40 entries, 8 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
+} finally { await browser.close(); }

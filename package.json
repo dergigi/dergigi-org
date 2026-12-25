@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "predev": "node scripts/generate-projects.mjs",
+    "prebuild": "node scripts/generate-projects.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",
