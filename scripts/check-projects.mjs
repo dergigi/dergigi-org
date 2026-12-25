@@ -18,9 +18,9 @@ try {
     const home = route === '/';
     if (home) assert.deepEqual(await page.locator('#projects .product-copy h3').allTextContents(), ['Feather', 'Goop', 'Boris', 'ants']);
     if (!home) {
-      assert.deepEqual(await page.locator('#apps h3').allTextContents(), ['FishyFishy', 'Observatory for Syncthing']);
+      assert.deepEqual(await page.locator('#apps h3').allTextContents(), ['Observatory for Syncthing', 'FishyFishy']);
       assert.deepEqual(await page.locator('#apps h3 img').evaluateAll(images => images.map(i => i.getAttribute('src'))),
-        ['/images/fishyfishy-icon.png', '/images/observatory.svg']);
+        ['/images/observatory.svg', '/images/fishyfishy-icon.png']);
       assert.deepEqual(await page.locator('#apps .showcase-observatory .app-links a').evaluateAll(links => links.map(a => a.getAttribute('href'))), [
         'https://github.com/dergigi/syncthing-observatory#install',
         'https://aur.archlinux.org/packages/syncthing-observatory',

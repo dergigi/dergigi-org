@@ -2,12 +2,25 @@
   {
     "id": "apps",
     "title": "Apps",
-    "description": "What was that fish? And which computer has a copy of the photos?",
+    "description": "Which laptop has my photos? What was that striped fish off the coast of Madeira?",
     "projects": [
+      {
+        "name": "Observatory for Syncthing",
+        "url": "https://github.com/dergigi/syncthing-observatory#install",
+        "description": "See which devices have a current copy of each folder. This read-only dashboard shows what’s still syncing, what’s stuck, and where you’re down to one copy.",
+        "art": "observatory",
+        "icon": "observatory.svg",
+        "links": {
+          "AUR": "https://aur.archlinux.org/packages/syncthing-observatory",
+          "GitHub": "https://github.com/dergigi/syncthing-observatory",
+          "Screenshot": "/images/observatory-demo.png"
+        },
+        "primary": "Homebrew"
+      },
       {
         "name": "FishyFishy",
         "url": "https://zapstore.dev/apps/org.dergigi.fishyfishy",
-        "description": "Log your swims and identify 47 sea creatures in Madeira. An offline Android guide for kids and grown-ups in English, Portuguese, and German.",
+        "description": "Log a swim and match your sightings to photos of 47 sea creatures. An offline snorkeling journal and guide to Madeira for kids and grown-ups, in English, Portuguese, and German.",
         "art": "fishyfishy",
         "icon": "fishyfishy-icon.png",
         "links": {
@@ -15,19 +28,6 @@
           "GitHub": "https://github.com/dergigi/fishyfishy"
         },
         "primary": "Zapstore"
-      },
-      {
-        "name": "Observatory for Syncthing",
-        "url": "https://github.com/dergigi/syncthing-observatory#install",
-        "description": "See which devices have a copy of each folder, spot stalled transfers, and check for sync errors in a read-only dashboard.",
-        "art": "observatory",
-        "icon": "observatory.svg",
-        "links": {
-          "AUR": "https://aur.archlinux.org/packages/syncthing-observatory",
-          "GitHub": "https://github.com/dergigi/syncthing-observatory",
-          "Demo": "/images/observatory-demo.png"
-        },
-        "primary": "Homebrew"
       }
     ]
   },
@@ -39,19 +39,19 @@
       {
         "name": "GM Gallery",
         "url": "https://gm.dergigi.com/",
-        "description": "An image gallery of daily GM posts, with support for other Nostr profiles.",
+        "description": "Browse my good morning photos, or pick another Nostr profile to see theirs.",
         "art": "gm-gallery"
       },
       {
         "name": "Dear Nostr",
         "url": "https://www.dearnostr.com/",
-        "description": "Write and read posts addressed to the Nostr community.",
+        "description": "Read letters to the whole Nostr community, or start one of your own with “Dear Nostr…”",
         "art": "letter"
       },
       {
         "name": "nihao",
         "url": "https://github.com/dergigi/nihao",
-        "description": "Set up a Nostr identity with one command in your terminal.",
+        "description": "Run one command in your terminal to create a Nostr identity, complete with a profile and relay list.",
         "art": "terminal"
       }
     ]
@@ -59,12 +59,12 @@
   {
     "id": "tools",
     "title": "Tools",
-    "description": "It’s easier to find that one sentence from a walk when you can search the words instead of replaying every memo.",
+    "description": "Somewhere in those voice memos is the sentence you wanted to write down.",
     "projects": [
       {
         "name": "VibeLine",
         "url": "https://github.com/dergigi/vibeline",
-        "description": "Transcribe voice memos and turn them into notes, summaries, and drafts.",
+        "description": "Turn a walk’s worth of recordings into searchable text, then pull out notes, summaries, or a first draft.",
         "art": "tape"
       }
     ]
@@ -72,18 +72,18 @@
   {
     "id": "services",
     "title": "Services",
-    "description": "You can share a Nostr post with a friend who doesn’t use Nostr. All they need is a browser or a podcast player.",
+    "description": "You can send a friend a Nostr post without asking them to install a Nostr app.",
     "projects": [
       {
         "name": "Castr.me",
         "url": "https://castr.me/",
-        "description": "Turn audio and video posts on Nostr into Podcasting 2.0 feeds.",
+        "description": "Subscribe to someone’s Nostr audio and video posts in your podcast player with a Podcasting 2.0 feed.",
         "art": "cast"
       },
       {
         "name": "njump.to",
         "url": "https://github.com/dergigi/njump-to",
-        "description": "Open Nostr profiles and events through a randomly selected njump mirror.",
+        "description": "Share one link to a Nostr profile or event. Each time someone opens it, njump.to picks a mirror at random.",
         "art": "jump"
       }
     ]
@@ -96,19 +96,19 @@
       {
         "name": "Fly Pingu Fly",
         "url": "https://pingu.dergigi.com/",
-        "description": "A one-button penguin ski-jump game.",
+        "description": "One button, one ski jump. How far can you send a penguin?",
         "art": "fly-pingu-fly"
       },
       {
         "name": "Unicorn vs Snakes",
         "url": "https://unicorn.dergigi.com/",
-        "description": "Guide a unicorn through a pixel adventure to bring light back to the Rainbow Kingdom.",
+        "description": "Dodge snakes and bring the light back to the Rainbow Kingdom.",
         "art": "unicorn-vs-snakes"
       },
       {
         "name": "Pegasus",
         "url": "https://pegasus.dergigi.com/",
-        "description": "A unicorn adventure from the stables, across the mountains, to the unicorn queen.",
+        "description": "Leave the stables and cross the mountains to find the unicorn queen.",
         "art": "willowbrook"
       }
     ]
