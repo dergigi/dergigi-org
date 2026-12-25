@@ -1634,6 +1634,12 @@ footer .license-link:hover { text-decoration: underline; }
   gap: 20px;
   padding: clamp(36px, 5vw, 72px) 0 0;
 }
+@media (min-width: 900px) {
+  .directory-intro {
+    background: url("/images/projects/walk.svg") right bottom / 39% auto no-repeat;
+    padding-right: 41%;
+  }
+}
 .directory-intro h1, .directory-section h2, .project-caption h3 {
   font-family: Manrope, sans-serif;
   margin: 0;
@@ -1647,15 +1653,15 @@ footer .license-link:hover { text-decoration: underline; }
   text-wrap: pretty;
 }
 .directory-intro p { margin: 0; font-size: clamp(17px, 1.5vw, 20px); }
-.directory-lead { margin: 0 0 22px; color: #605e66; }
+.directory-lead { margin: 0 0 26px; max-width: 60ch; color: #55545c; font-size: 17px; }
 .directory-index { flex-wrap: wrap; gap: 0 26px; font-size: 15px; }
 @media (max-width: 440px) {
-  .directory-index { display: grid; grid-template-columns: repeat(2, max-content); }
+  .directory-index { column-gap: 18px; max-width: 275px; }
 }
 .directory-index a { color: #286f98; padding-block: 8px; }
 .directory-index a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.directory-section { margin: 52px 0 76px; }
-.directory-section h2 { font-size: 32px; margin-bottom: 8px; }
+.directory-section { margin: 66px 0 88px; }
+.directory-section h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 10px; }
 .directory-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1736,28 +1742,32 @@ footer .license-link:hover { text-decoration: underline; }
   .cassette i { border-width: 3px; }
 }
 
+@media (min-width: 960px) {
+  #apps .directory-list { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); }
+}
 #apps li { border-radius: 18px; display: flex; flex-direction: column; }
 .showcase-fishyfishy { background: #e6f8f3; color: #143b3c; }
 .showcase-observatory { background: #102636; color: #e9f8ff; }
-#apps .project-art { aspect-ratio: 2; grid-template: 100% / 100%; }
+#apps .project-art { height: clamp(210px, 23vw, 325px); grid-template: 100% / 100%; border-radius: 18px 18px 0 0; }
 #apps .project-art img { object-position: center 62%; }
 #apps .showcase-observatory .project-art img {
-  width: 86%;
+  width: 90%;
   height: auto;
   align-self: start;
   margin-top: 5%;
   border-radius: 8px;
+  mask-image: linear-gradient(black 44%, transparent 64%);
 }
 #apps .project-caption {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 22px 6% 18px;
+  padding: 26px clamp(22px, 2.4vw, 36px) 28px;
 }
 #apps h3 { display: flex; align-items: center; gap: 12px; }
 #apps h3 img { border-radius: 10px; }
-#apps .project-caption p { margin: 14px 0; }
-.app-links { display: flex; flex-wrap: wrap; column-gap: 18px; margin-top: auto; }
+#apps .project-caption p { margin: 16px 0 20px; max-width: 54ch; font-size: 16px; }
+.app-links { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: auto; }
 .app-links a {
   position: relative;
   padding: 10px 0;
@@ -1767,7 +1777,36 @@ footer .license-link:hover { text-decoration: underline; }
 }
 .showcase-observatory .app-links a { color: #72ebd3; }
 .app-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 380px) {
+.app-links a:first-child {
+  padding: 11px 16px;
+  border-radius: 7px;
+  background: #126b65;
+  color: white;
+}
+.showcase-observatory .app-links a:first-child { background: #72ebd3; color: #102636; }
+@media (max-width: 760px) {
+  #apps .project-art { height: clamp(148px, 49vw, 315px); }
+  #apps .project-caption { padding: 20px; }
+  #apps .project-caption p, .directory-lead { font-size: 15px; }
+}
+@media (max-width: 899px) {
+  .directory-intro::after {
+    content: "";
+    background: url("/images/projects/walk.svg") center / contain no-repeat;
+    width: 100%;
+    height: clamp(135px, 43vw, 200px);
+  }
+  .directory-intro + .directory-section { margin-top: 14px; }
+}
+@media (max-width: 480px) {
+  .app-links a:first-child { padding: 10px 12px; }
   .app-links { column-gap: 12px; }
   .app-links a { font-size: 13px; }
+}
+@media (max-width: 370px), (min-width: 761px) and (max-width: 930px) {
+  .showcase-observatory .app-links {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: 24px;
+  }
 }

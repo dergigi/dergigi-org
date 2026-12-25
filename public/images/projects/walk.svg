@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none">
+  <defs>
+    <linearGradient id="snow" x2="0" y2="1">
+      <stop stop-color="#b9e3fa"/><stop offset="1" stop-color="#f9f9f6"/>
+    </linearGradient>
+    <path id="pine" d="M0 0l-10 23h5l-10 18H15L5 23h5Z"/>
+  </defs>
+  <circle cx="368" cy="94" r="63" fill="#ffdf98"/>
+  <path d="M7 187 101 99 143 133 212 54 316 158 371 113 469 208V254H7Z" fill="url(#snow)"/>
+  <path d="m171 101 41-47 52 52-42-21-9 12-10-12-24 20-6-4Zm-97 24 27-26 34 28-29-12-5 8-7-8Z" fill="#fff"/>
+  <path d="M0 205Q56 142 154 173T329 172Q391 154 480 210V260H0Z" fill="#f9f9f6"/>
+  <g fill="#5c9cc5"><use href="#pine" x="65" y="126"/><use href="#pine" transform="translate(92 136) scale(.66)"/><use href="#pine" transform="translate(414 154) scale(.8)"/></g>
+  <path d="M13 214C65 164 112 239 174 205S206 143 275 115" stroke="#548db2" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 11"/>
+  <g stroke="#2676ab" stroke-width="5" stroke-linecap="round">
+    <path d="M95 197v9m9-17v25m9-37v49m9-36v21m9-30v39m9-24v12m9-15v18"/>
+  </g>
+  <path d="M233 164Q269 156 295 129L281 180Z" fill="#94cbe8"/>
+  <g transform="translate(320 79) rotate(-17)">
+    <path d="M-15 9Q-53 19-58-4Q-31 6-14-12" fill="#182e48"/>
+    <path d="M-24 34C-42 2-17-13-14-30C-8-62 40-48 35-18C32 0 41 23 19 36Q-5 49-24 34" fill="#182e48"/>
+    <path d="M-17 33Q-28 15 3-10C6-46 36-39 33-16Q27-8 35 6C39 40 1 43-17 33" fill="white"/>
+    <circle cx="24" cy="-23" r="3.6" fill="#182e48"/>
+    <path d="M32-19 53-11 31-7ZM-13 37h15l6 10h-23ZM14 35l12-3 9 10-19 3Z" fill="#f7a22d"/>
+    <path d="M-28-10Q-59-22-81-11M-25-9Q-45-3-69-5" stroke="#fa6844" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-22-10Q7-6 28-3" stroke="#fa6844" stroke-width="11" stroke-linecap="round"/>
+    <path d="M-57 48H49Q63 48 69 37M-48 59H53Q70 59 76 48" stroke="#245477" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-10 8Q-21 34-41 27Q-29 12-25 5" fill="#182e48"/>
+  </g>
+  <g stroke="#79b8dd" stroke-width="3" stroke-linecap="round">
+    <path d="M126 53h18m-9-9v18m290 12h16m-8-8v16M193 215h12m-6-6v12M389 204h18m-9-9v18"/>
+  </g>
+</svg>
