@@ -1,6 +1,6 @@
 # dergigi.org
 
-A responsive product showcase for Feather, Goop, Boris, and ants. Built with semantic HTML, CSS, vanilla JavaScript, and Vite. No backend or environment variables required.
+A responsive product showcase for Feather, Goop, Boris, ants, and FishyFishy. Built with semantic HTML, CSS, vanilla JavaScript, and Vite. No backend or environment variables required.
 
 ## Develop
 
@@ -45,7 +45,7 @@ Vercel is connected to this GitHub repository. Pushes to `master` automatically 
 
 Edit `index.html` for project copy and links, `src/style.css` for design, and `src/main.js` for interactions.
 
-Product information: https://dergigi.com/projects/ and the projects' GitHub repositories. Feather screenshots and icon come from https://github.com/dergigi/feather/tree/master/website/assets. Avatar comes from https://dergigi.com/assets/images/avatars/09.png. Boris focuses on the Android app, with official Android library and reading screenshots from `dergigi/boris-landing`, a Zapstore install link, and source at `dergigi/boris-android`. The ants icon comes from `dergigi/ants`; its search treatment is interactive illustrative UI, not a screenshot. The ants Android link points to https://ants.sh/android. The ants form submits to https://ants.sh/ using its `q` query parameter. Google Fonts serves DM Sans and Manrope, with local system font fallbacks.
+Product information: https://dergigi.com/projects/ and the projects' GitHub repositories. Feather screenshots and icon come from https://github.com/dergigi/feather/tree/master/website/assets. Avatar comes from https://dergigi.com/assets/images/avatars/09.png. Boris focuses on the Android app, with official Android library and reading screenshots from `dergigi/boris-landing`, a Zapstore install link, and source at `dergigi/boris-android`. The ants icon comes from `dergigi/ants`; its search treatment is interactive illustrative UI, not a screenshot. The ants Android link points to https://ants.sh/android. The ants form submits to https://ants.sh/ using its `q` query parameter. FishyFishy uses the Zapstore icon and fish artwork from `dergigi/fishyfishy`. Google Fonts serves DM Sans and Manrope, with local system font fallbacks.
 
 Goop uses the official logo and dark-theme chat screenshot from https://goop.dergigi.com/, with product information verified against https://github.com/dergigi/goop.
 
@@ -69,7 +69,7 @@ Website code is [MIT licensed](LICENSE). Original writing and artwork by Gigi ar
 
 ## Project directory
 
-`/projects` presents eight projects without repeating the four homepage apps. It is a static directory generated from `data/projects.json` by `scripts/generate-projects.mjs`. `npm run dev` and `npm run build` generate it automatically. After editing catalog data during a dev session, rerun `node scripts/generate-projects.mjs`. The generator reuses the homepage head, header, and footer; the directory does not load homepage-only audio or animation code.
+`/projects` presents eight projects without repeating the five homepage apps. It is a static directory generated from `data/projects.json` by `scripts/generate-projects.mjs`. `npm run dev` and `npm run build` generate it automatically. After editing catalog data during a dev session, rerun `node scripts/generate-projects.mjs`. The generator reuses the homepage head, header, and footer; the directory does not load homepage-only audio or animation code.
 
 Vite builds both pages. Vercel's `cleanUrls` serves `projects.html` at `/projects`; the Vite config provides the same route in development and preview. Scope and maintenance guidance are documented in [docs/project-catalog.md](docs/project-catalog.md).
 

@@ -1724,3 +1724,34 @@ footer .license-link:hover { text-decoration: underline; }
   .project-caption p { font-size: 14px; }
   .cassette i { border-width: 3px; }
 }
+
+.fishyfishy {
+  --project-color: #126b65;
+  --project-hover: #115958;
+  --project-ink: #fff;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 22px;
+  background: #e6f8f3;
+  border-color: #b7e0d7;
+  color: #143b3c;
+}
+.fishyfishy .product-copy { align-self: center; }
+.fishyfishy .product-copy p,
+.fishyfishy .source-link { color: #365d5b; }
+.fishyfishy-reef {
+  width: 115%;
+  margin-left: -15%;
+  height: auto;
+  align-self: end;
+  mask-image: linear-gradient(to right, transparent, black 28%);
+}
+@media (max-width: 850px) {
+  .fishyfishy { grid-template-columns: minmax(0, 1fr); }
+  .fishyfishy .product-copy p { max-width: none; }
+  .fishyfishy-reef {
+    width: 100%;
+    margin: -5% 0 0;
+    mask-image: none;
+  }
+}
