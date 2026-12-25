@@ -9,4 +9,6 @@ and versioned releases follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
+- Public project catalog covering apps, games, books, education, podcasts, sites, code, and contributions, including older work.
+
 - Games link to https://dergigi.com/games/ in the main navigation, between Apps and Podcast.
