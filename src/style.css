@@ -1621,3 +1621,7 @@ footer .license-link:hover { text-decoration: underline; }
   cursor: pointer;
 }
 .podcast-speed:hover { color: #388ab8; }
+
+@media (max-width: 360px) {
+  .header nav { gap: 7px; }
+}
