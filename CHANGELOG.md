@@ -9,16 +9,15 @@ and versioned releases follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
-- Public project directory at `/projects`, with 33 entries across apps, games, books, education, podcasts, sites, code, and Experimental / Archived.
+- Public project directory at `/projects`, with 11 curated software products across Apps and Games.
 - “All projects” link in the homepage About section.
 
 ### Changed
 
-- Group Dear Nostr and Lookmarks once each in the final “Experimental / Archived” category, preserving their links and descriptions.
+- Narrow `/projects` to the current Apps and Games selection; update directory copy, metadata, category navigation, and tests.
 
 - Games in the main menu now opens `/projects#games`, with Fly Pingu Fly, Unicorn vs Snakes, and Pegasus.
-- Historical projects use verified public repositories or reference pages when their original sites are unavailable or no longer relevant.
 
 ### Removed
 
-- Contributions category, its seven entries, and its category navigation link from `/projects`.
+- Books, education, podcasts, sites, miscellaneous code, contributions, and Experimental / Archived categories from `/projects`. Experimental projects remain outside the public directory.
