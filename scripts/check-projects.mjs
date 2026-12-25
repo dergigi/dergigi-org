@@ -16,7 +16,19 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.deepEqual(await menu.locator('a').evaluateAll(as => as.map(a => a.textContent.trim())), ['Apps', 'Games', 'Podcast', 'About', '']);
     const home = route === '/';
-    if (home) assert.deepEqual(await page.locator('#projects .product-copy h3').allTextContents(), ['Feather', 'Goop', 'Boris', 'ants']);
+    if (home) assert.deepEqual(await page.locator('#projects .product-copy h3').allTextContents(), ['Feather', 'Goop', 'Boris', 'ants', 'FishyFishy']);
+    if (home) {
+      assert.deepEqual(await page.locator('#fishyfishy a').evaluateAll(links => links.map(a => a.href)), [
+        'https://zapstore.dev/apps/org.dergigi.fishyfishy',
+        'https://github.com/dergigi/fishyfishy/releases/latest',
+        'https://github.com/dergigi/fishyfishy',
+      ]);
+    }
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      const description = await page.locator(selector).getAttribute('content');
+      assert.equal(description.includes('FishyFishy'), home);
+      assert.doesNotMatch(description, /built on nostr/i);
+    }
     assert.deepEqual(await menu.locator('a').evaluateAll(as => as.map(a => a.getAttribute('href'))), [home ? '#projects' : '/#projects', '/projects#games', home ? '#podcast' : '/#podcast', home ? '#about' : '/#about', 'https://ants.sh/p/dergigi.com']);
     for (const width of [1440, 1024, 768, 390, 375, 360, 320]) {
       await page.setViewportSize({ width, height: 900 });
@@ -52,7 +64,7 @@ try {
     assert.equal(await page.locator('main').getByRole('link', { name, exact: true }).count(), 1);
   }
   assert.deepEqual(await page.locator('#services .directory-list a').allTextContents(), ['Castr.me', 'njump.to']);
-  for (const name of ['Feather', 'Goop', 'Boris', 'ants']) {
+  for (const name of ['Feather', 'Goop', 'Boris', 'ants', 'FishyFishy']) {
     assert.equal(await page.locator('.directory-list').getByRole('link', { name, exact: true }).count(), 0);
   }
 
