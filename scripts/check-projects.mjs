@@ -16,6 +16,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.deepEqual(await menu.locator('a').evaluateAll(as => as.map(a => a.textContent.trim())), ['Apps', 'Games', 'Podcast', 'About', '']);
     const home = route === '/';
+    if (home) assert.deepEqual(await page.locator('#projects .product-copy h3').allTextContents(), ['Feather', 'Goop', 'Boris', 'ants']);
     assert.deepEqual(await menu.locator('a').evaluateAll(as => as.map(a => a.getAttribute('href'))), [home ? '#projects' : '/#projects', '/projects#games', home ? '#podcast' : '/#podcast', home ? '#about' : '/#about', 'https://ants.sh/p/dergigi.com']);
     for (const width of [1440, 1024, 768, 390, 375, 360, 320]) {
       await page.setViewportSize({ width, height: 900 });
@@ -27,8 +28,17 @@ try {
     }
   }
   await page.reload();
-  await page.getByRole('heading', { name: 'All projects', exact: true }).waitFor();
-  assert.equal(await page.locator('.directory-list li').count(), 11);
+  await page.getByRole('heading', { name: 'More projects', exact: true }).waitFor();
+  assert.equal(await page.locator('.directory-list li').count(), 7);
+  assert.equal(await page.title(), 'More projects — dergigi');
+  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+    assert.equal(await page.locator(selector).getAttribute('content'), 'More projects — dergigi');
+  }
+  assert.deepEqual(await page.locator('#apps .directory-list a').allTextContents(), ['Castr.me', 'GM Gallery', 'njump.to', 'VibeLine']);
+  for (const name of ['Feather', 'Goop', 'Boris', 'ants']) {
+    assert.equal(await page.locator('.directory-list').getByRole('link', { name, exact: true }).count(), 0);
+  }
+
   assert.deepEqual(await page.locator('.directory-section').evaluateAll(sections => sections.map(s => s.id)), ['apps', 'games']);
   assert.deepEqual(await page.getByRole('navigation', { name: 'Project categories' }).locator('a').allTextContents(), ['Apps', 'Games']);
   for (const name of ['Dear Nostr', 'Lookmarks', 'Bubbles', 'Purple Tree', 'Graph Hopper', 'Columns', 'Flower Wall', 'The Bitcoin Times', 'Citadel21', '21ism', 'Reckless VR', 'Human B', 'Sentinel for iOS', 'Bitcoin Improvement Proposals']) {
@@ -51,7 +61,7 @@ try {
     await page.waitForURL(`${base}/${hash}`);
     assert.equal(await page.locator(hash).count(), 1);
   }
-  await page.locator('#about').getByRole('link', { name: 'All projects', exact: true }).click();
+  await page.locator('#about').getByRole('link', { name: 'More projects', exact: true }).click();
   await page.waitForURL(`${base}/projects`);
   for (const route of ['/', '/projects']) {
     await page.goto(`${base}${route}`);
@@ -67,5 +77,5 @@ try {
   await page.locator('#games').scrollIntoViewIfNeeded();
   await page.locator('#games').screenshot({ path: '/tmp/directory-games-mobile.png' });
   assert.deepEqual(errors, []);
-  console.log('Verified both pages: 11 entries, 2 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
+  console.log('Verified both pages: 7 entries, 2 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
 } finally { await browser.close(); }

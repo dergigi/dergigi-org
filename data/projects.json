@@ -5,26 +5,6 @@
     "description": "Clients, tools, and services for Nostr.",
     "projects": [
       {
-        "name": "Feather",
-        "url": "https://feather.dergigi.com/",
-        "description": "A native Android Nostr client for notes, articles, photos, and zaps."
-      },
-      {
-        "name": "Goop",
-        "url": "https://goop.dergigi.com/",
-        "description": "A desktop Nostr messenger with encrypted chats and on-device voice transcription."
-      },
-      {
-        "name": "Boris",
-        "url": "https://www.readwithboris.com/",
-        "description": "Read and highlight on Android, save articles, and listen with on-device text-to-speech."
-      },
-      {
-        "name": "ants",
-        "url": "https://ants.sh/",
-        "description": "Search Nostr with a query language for authors, dates, hashtags, and event kinds."
-      },
-      {
         "name": "Castr.me",
         "url": "https://castr.me/",
         "description": "Turn audio and video posts on Nostr into Podcasting 2.0 feeds."
