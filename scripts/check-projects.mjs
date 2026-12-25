@@ -48,6 +48,12 @@ try {
   }
   await page.reload();
   await page.getByRole('heading', { name: 'More projects', exact: true }).waitFor();
+  assert.equal(await page.locator('.directory-intro h1 + p:has(+ nav)').textContent(),
+    'I like to go for walks. Sometimes I come home with a pocket full of voice memos. Sometimes my daughter has an idea for a game. That’s how you end up with a transcription tool and a ski-jumping penguin on the same page.');
+  assert.deepEqual(await page.locator('.directory-section h2 + .directory-lead').allTextContents(),
+    catalog.map(category => category.description));
+  assert.match(await page.locator('#games .directory-lead').textContent(), /daughter.*Fly Pingu Fly.*designed/);
+  assert.doesNotMatch(await page.locator('#games .directory-list').textContent(), /daughter/i);
   assert.equal(await page.locator('.directory-list li').count(), 9);
   await page.locator('.project-art img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
   for (const width of [320, 1440]) {
