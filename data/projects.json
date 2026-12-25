@@ -1,8 +1,8 @@
 [
   {
-    "id": "apps",
-    "title": "Apps",
-    "description": "Tools for browsing photos and organizing voice memos.",
+    "id": "little-nostr-things",
+    "title": "Little nostr things",
+    "description": "Photos and letters on Nostr.",
     "projects": [
       {
         "name": "GM Gallery",
@@ -10,6 +10,19 @@
         "description": "An image gallery of daily GM posts, with support for other Nostr profiles.",
         "art": "gm-gallery"
       },
+      {
+        "name": "Dear Nostr",
+        "url": "https://www.dearnostr.com/",
+        "description": "Write and read posts addressed to the Nostr community.",
+        "art": "letter"
+      }
+    ]
+  },
+  {
+    "id": "tools",
+    "title": "Tools",
+    "description": "Tools for working with voice memos.",
+    "projects": [
       {
         "name": "VibeLine",
         "url": "https://github.com/dergigi/vibeline",

@@ -1663,13 +1663,21 @@ footer .license-link:hover { text-decoration: underline; }
 .project-caption a:focus-visible::after { outline: 3px solid #388ab8; outline-offset: 4px; }
 .project-art { display: grid; place-items: center; overflow: hidden; border-radius: 18px; }
 .project-art img { width: 100%; height: 100%; object-fit: cover; }
-#apps li { border-radius: 18px; background: #171721; color: white; }
-#apps .project-art { aspect-ratio: 2; }
-#apps .project-caption { padding: 18px 7% 32px; }
-#apps p { opacity: .84; }
-#apps .showcase-gm-gallery { background: #090909; }
+:is(#little-nostr-things, #tools) li { border-radius: 18px; background: #171721; color: white; }
+:is(#little-nostr-things, #tools) .project-art { aspect-ratio: 2; }
+:is(#little-nostr-things, #tools) .project-caption { padding: 18px 7% 32px; }
+:is(#little-nostr-things, #tools) p { opacity: .84; }
+:is(#little-nostr-things, #tools) .showcase-gm-gallery { background: #090909; }
 .showcase-gm-gallery img { mask-image: linear-gradient(black 55%, transparent 98%); }
-#apps .showcase-tape { background: #241e39; }
+:is(#little-nostr-things, #tools) .showcase-tape { background: #241e39; }
+.showcase-letter .project-art { background: radial-gradient(ellipse at center, #60428d, transparent 72%); }
+.showcase-letter svg { width: 52%; filter: drop-shadow(0 10px 12px #10092c66); }
+@media (min-width: 761px) {
+  #tools .directory-list { grid-template-columns: 1fr; }
+  #tools li { display: flex; align-items: center; }
+  #tools .project-art { width: 44%; aspect-ratio: 2.2; }
+  #tools .project-caption { flex: 1; padding: 28px 5%; }
+}
 .showcase-tape .project-art { background: radial-gradient(ellipse at 50% 42%, #9268b7, transparent 70%); }
 .cassette {
   position: relative;
@@ -1712,7 +1720,7 @@ footer .license-link:hover { text-decoration: underline; }
   .directory-section h2 { font-size: 27px; margin-bottom: 14px; }
   .directory-list, #games .directory-list { grid-template-columns: 1fr; }
   #services .project-art { flex-basis: min(24%, 112px); }
-  #apps .project-caption { padding: 8px 6% 24px; }
+  :is(#little-nostr-things, #tools) .project-caption { padding: 8px 6% 24px; }
   .project-caption p { font-size: 14px; }
   .cassette i { border-width: 3px; }
 }

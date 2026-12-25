@@ -7,8 +7,8 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 let head = home.match(/<head>[\s\S]*?<\/head>/)[0]
   .replaceAll('dergigi — Small apps for a new world', 'More projects — dergigi')
   .replaceAll('https://dergigi.org/"', 'https://dergigi.org/projects"')
-  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, and ants — independent, open-source apps by dergigi, built on Nostr.', 'More apps, services, and games by Gigi: Castr.me, GM Gallery, njump.to, VibeLine, Fly Pingu Fly, Unicorn vs Snakes, and Pegasus.')
-  .replaceAll('Feather, Goop, Boris, and ants. Small apps for a new world.', 'Explore more apps, services, and games by Gigi.');
+  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, and ants — independent, open-source apps by dergigi, built on Nostr.', 'Explore GM Gallery, Dear Nostr, VibeLine, Castr.me, njump.to, and three browser games.')
+  .replaceAll('Feather, Goop, Boris, and ants. Small apps for a new world.', 'Explore Gigi’s Nostr projects, tools, services, and games.');
 const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replace('href="#"', 'href="/"')
   .replace('class="nav-active" ', '')
@@ -17,6 +17,17 @@ const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replaceAll('href="#about"', 'href="/#about"');
 const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0].replace('href="#"', 'href="/"');
 function artwork(key) {
+  if (key === 'letter') return `<svg viewBox="0 0 300 210">
+    <g transform="rotate(8 150 105)">
+      <path fill="#9875de" d="M37 78 150 8l113 70v112H37z"/>
+      <rect x="57" y="35" width="186" height="140" rx="6" fill="#fff9ee"/>
+      <path d="M81 63h68M81 78h135M81 93h110" stroke="#9983c5" stroke-width="5" stroke-linecap="round"/>
+      <path fill="#c6a9ff" d="M37 78l113 69 113-69v112H37z"/>
+      <path fill="#e1cfff" d="M37 190l113-70 113 70z"/>
+      <circle cx="150" cy="134" r="20" fill="#6835ad"/>
+      <path fill="#fff9ee" d="M150 145c-29-20-6-27 0-16 6-11 29-4 0 16"/>
+    </g>
+  </svg>`;
   if (key === 'tape') return `<div class="cassette"><i></i><i></i></div>`;
   if (key === 'cast') return `<svg viewBox="0 0 100 100">
     <circle cx="50" cy="42" r="9" fill="currentColor"/>
