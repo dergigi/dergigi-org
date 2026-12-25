@@ -50,7 +50,7 @@
       },
       {
         "name": "njump.to",
-        "url": "https://njump.to/",
+        "url": "https://github.com/dergigi/njump-to",
         "description": "Open Nostr profiles and events through a randomly selected njump mirror.",
         "art": "jump"
       }
