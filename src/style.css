@@ -1715,10 +1715,17 @@ footer .license-link:hover { text-decoration: underline; }
 }
 .cassette i + i { left: 65%; }
 .cassette i::after { content: ""; position: absolute; inset: 24%; background: #171526; border-radius: 50%; }
-#services li { display: flex; align-items: center; gap: 6%; }
-#services .project-art { flex: 0 0 24%; aspect-ratio: 1; }
+@media (min-width: 1000px) {
+  #services .directory-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 999px) {
+  #services .directory-list { grid-template-columns: 1fr; }
+}
+#services li { display: flex; align-items: flex-start; gap: 6%; }
+#services .project-art { flex: 0 0 min(24%, 112px); aspect-ratio: 1; }
 #services svg { width: 58%; stroke: currentColor; fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .showcase-cast .project-art { background: linear-gradient(135deg,#eadcff,#ffcce2); color: #76316a; }
+.showcase-naan .project-art { background: #ffe6b5; color: #8c4a16; }
 .showcase-jump .project-art { background: #c9ecff; }
 .showcase-jump .project-art img { width: 58%; height: auto; }
 #little-nostr-things .directory-list, #games .directory-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -1736,7 +1743,6 @@ footer .license-link:hover { text-decoration: underline; }
   .directory-section { margin: 36px 0 48px; }
   .directory-section h2 { font-size: 27px; margin-bottom: 8px; }
   .directory-list, #little-nostr-things .directory-list, #games .directory-list { grid-template-columns: 1fr; }
-  #services .project-art { flex-basis: min(24%, 112px); }
   :is(#little-nostr-things, #tools) .project-caption { padding: 8px 6% 24px; }
   .project-caption p { font-size: 14px; }
   .cassette i { border-width: 3px; }

@@ -85,6 +85,12 @@
         "url": "https://github.com/dergigi/njump-to",
         "description": "Share one link to a Nostr profile or event. Each time someone opens it, njump.to picks a mirror at random.",
         "art": "jump"
+      },
+      {
+        "name": "NAAN",
+        "url": "https://naan.dergigi.com/",
+        "description": "Search the Nostr Archive Index for web pages saved on Blossom. Try a keyword or paste a URL.",
+        "art": "naan"
       }
     ]
   },

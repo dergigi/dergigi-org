@@ -57,7 +57,7 @@ try {
     catalog.map(category => category.description));
   assert.match(await page.locator('#games .directory-lead').textContent(), /daughter.*Fly Pingu Fly.*designed/);
   assert.doesNotMatch(await page.locator('#games .directory-list').textContent(), /daughter/i);
-  assert.equal(await page.locator('.directory-list li').count(), 11);
+  assert.equal(await page.locator('.directory-list li').count(), 12);
   await page.locator('.project-art img, #apps h3 img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -86,7 +86,8 @@ try {
   for (const name of ['FishyFishy', 'Observatory for Syncthing', 'GM Gallery', 'Dear Nostr', 'nihao', 'VibeLine']) {
     assert.equal(await page.locator('main').getByRole('link', { name, exact: true }).count(), 1);
   }
-  assert.deepEqual(await page.locator('#services .directory-list a').allTextContents(), ['Castr.me', 'njump.to']);
+  assert.deepEqual(await page.locator('#services .directory-list a').allTextContents(), ['Castr.me', 'njump.to', 'NAAN']);
+  assert.equal(await page.getByRole('link', { name: 'NAAN', exact: true }).getAttribute('href'), 'https://naan.dergigi.com/');
   for (const name of ['Feather', 'Goop', 'Boris', 'ants']) {
     assert.equal(await page.locator('.directory-list').getByRole('link', { name, exact: true }).count(), 0);
   }
@@ -129,5 +130,5 @@ try {
   await page.locator('#games').scrollIntoViewIfNeeded();
   await page.locator('#games').screenshot({ path: '/tmp/directory-games-mobile.png' });
   assert.deepEqual(errors, []);
-  console.log('Verified both pages: 11 entries, 5 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
+  console.log('Verified both pages: 12 entries, 5 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
 } finally { await browser.close(); }

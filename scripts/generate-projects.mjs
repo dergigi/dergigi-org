@@ -44,6 +44,12 @@ function artwork(key) {
     <path d="M37 87l7-25q6-5 12 0l7 25" fill="currentColor"/>
     <path d="M34 59a23 23 0 1 1 32 0 M24 70a38 38 0 1 1 52 0"/>
   </svg>`;
+  if (key === 'naan') return `<svg viewBox="0 0 100 100">
+    <rect x="10" y="12" width="72" height="17" rx="4"/>
+    <path d="M16 29v48h23m37-48v9M36 41h18"/>
+    <circle cx="62" cy="64" r="19"/>
+    <path d="m76 78 14 14"/>
+  </svg>`;
   if (key === 'jump') return `<img src="/images/projects/04-fork.svg" alt="" />`;
   return `<img src="/images/projects/${escape(key)}.png" alt="" />`;
 }
