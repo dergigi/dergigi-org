@@ -2,7 +2,7 @@
   {
     "id": "little-nostr-things",
     "title": "Little nostr things",
-    "description": "Photos and letters on Nostr.",
+    "description": "Photos, letters, and identity on Nostr.",
     "projects": [
       {
         "name": "GM Gallery",
@@ -15,6 +15,12 @@
         "url": "https://www.dearnostr.com/",
         "description": "Write and read posts addressed to the Nostr community.",
         "art": "letter"
+      },
+      {
+        "name": "nihao",
+        "url": "https://github.com/dergigi/nihao",
+        "description": "Set up a Nostr identity with one command in your terminal.",
+        "art": "terminal"
       }
     ]
   },

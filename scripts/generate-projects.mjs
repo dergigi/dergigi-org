@@ -7,7 +7,7 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 let head = home.match(/<head>[\s\S]*?<\/head>/)[0]
   .replaceAll('dergigi — Small apps for a new world', 'More projects — dergigi')
   .replaceAll('https://dergigi.org/"', 'https://dergigi.org/projects"')
-  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, ants, and FishyFishy — independent, open-source apps by dergigi.', 'Explore GM Gallery, Dear Nostr, VibeLine, Castr.me, njump.to, and three browser games.')
+  .replaceAll('Small apps for a new world. Explore Feather, Goop, Boris, ants, and FishyFishy — independent, open-source apps by dergigi.', 'Explore GM Gallery, Dear Nostr, nihao, VibeLine, Castr.me, njump.to, and three browser games.')
   .replaceAll('Feather, Goop, Boris, ants, and FishyFishy. Small apps for a new world.', 'Explore Gigi’s Nostr projects, tools, services, and games.');
 const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replace('href="#"', 'href="/"')
@@ -17,6 +17,14 @@ const header = home.match(/<header[\s\S]*?<\/header>/)[0]
   .replaceAll('href="#about"', 'href="/#about"');
 const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0].replace('href="#"', 'href="/"');
 function artwork(key) {
+  if (key === 'terminal') return `<svg viewBox="0 0 300 210">
+    <g transform="rotate(-6 150 105)">
+      <rect x="30" y="33" width="240" height="144" rx="14" fill="#101825" stroke="#77d7bf" stroke-width="3"/>
+      <path d="M50 54h1m14 0h1m14 0h1" stroke="#77d7bf" stroke-width="7" stroke-linecap="round"/>
+      <text x="54" y="127" font-family="monospace" font-size="34" fill="#dcfff6"><tspan fill="#77d7bf">$</tspan> nihao</text>
+      <path d="M210 130h20" stroke="#77d7bf" stroke-width="5"/>
+    </g>
+  </svg>`;
   if (key === 'letter') return `<svg viewBox="0 0 300 210">
     <g transform="rotate(8 150 105)">
       <path fill="#9875de" d="M37 78 150 8l113 70v112H37z"/>

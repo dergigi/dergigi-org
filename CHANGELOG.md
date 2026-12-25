@@ -9,8 +9,9 @@ and versioned releases follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
+- nihao in “Little nostr things” on `/projects`.
 - FishyFishy in the homepage Apps showcase, with Zapstore, APK, and source links.
-- Public project directory at `/projects`, with eight projects across Little nostr things, Tools, Services, and Games.
+- Public project directory at `/projects`, with nine projects across Little nostr things, Tools, Services, and Games.
 - “More projects” link in the homepage About section.
 
 ### Changed

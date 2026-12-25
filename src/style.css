@@ -1671,7 +1671,8 @@ footer .license-link:hover { text-decoration: underline; }
 .showcase-gm-gallery img { mask-image: linear-gradient(black 55%, transparent 98%); }
 :is(#little-nostr-things, #tools) .showcase-tape { background: #241e39; }
 .showcase-letter .project-art { background: radial-gradient(ellipse at center, #60428d, transparent 72%); }
-.showcase-letter svg { width: 52%; filter: drop-shadow(0 10px 12px #10092c66); }
+.showcase-terminal .project-art { background: radial-gradient(ellipse at center, #256055, transparent 72%); }
+.showcase-terminal svg, .showcase-letter svg { width: 52%; filter: drop-shadow(0 10px 12px #10092c66); }
 @media (min-width: 761px) {
   #tools .directory-list { grid-template-columns: 1fr; }
   #tools li { display: flex; align-items: center; }
@@ -1704,7 +1705,7 @@ footer .license-link:hover { text-decoration: underline; }
 #services svg { width: 58%; stroke: currentColor; fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .showcase-cast .project-art { background: linear-gradient(135deg,#eadcff,#ffcce2); color: #76316a; }
 .showcase-jump .project-art { background: #c9ecff; color: #155480; }
-#games .directory-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#little-nostr-things .directory-list, #games .directory-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
 #games .project-art { aspect-ratio: 1.75; background: #241e39; }
 #games .project-art img { min-height: 0; min-width: 0; }
 #games .project-caption { padding-top: 16px; }
@@ -1718,7 +1719,7 @@ footer .license-link:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .directory-section { margin: 36px 0 48px; }
   .directory-section h2 { font-size: 27px; margin-bottom: 14px; }
-  .directory-list, #games .directory-list { grid-template-columns: 1fr; }
+  .directory-list, #little-nostr-things .directory-list, #games .directory-list { grid-template-columns: 1fr; }
   #services .project-art { flex-basis: min(24%, 112px); }
   :is(#little-nostr-things, #tools) .project-caption { padding: 8px 6% 24px; }
   .project-caption p { font-size: 14px; }

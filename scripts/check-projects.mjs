@@ -41,7 +41,7 @@ try {
   }
   await page.reload();
   await page.getByRole('heading', { name: 'More projects', exact: true }).waitFor();
-  assert.equal(await page.locator('.directory-list li').count(), 8);
+  assert.equal(await page.locator('.directory-list li').count(), 9);
   await page.locator('.project-art img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -58,9 +58,9 @@ try {
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
     assert.equal(await page.locator(selector).getAttribute('content'), 'More projects — dergigi');
   }
-  assert.deepEqual(await page.locator('#little-nostr-things .directory-list a').allTextContents(), ['GM Gallery', 'Dear Nostr']);
+  assert.deepEqual(await page.locator('#little-nostr-things .directory-list a').allTextContents(), ['GM Gallery', 'Dear Nostr', 'nihao']);
   assert.deepEqual(await page.locator('#tools .directory-list a').allTextContents(), ['VibeLine']);
-  for (const name of ['GM Gallery', 'Dear Nostr', 'VibeLine']) {
+  for (const name of ['GM Gallery', 'Dear Nostr', 'nihao', 'VibeLine']) {
     assert.equal(await page.locator('main').getByRole('link', { name, exact: true }).count(), 1);
   }
   assert.deepEqual(await page.locator('#services .directory-list a').allTextContents(), ['Castr.me', 'njump.to']);
@@ -106,5 +106,5 @@ try {
   await page.locator('#games').scrollIntoViewIfNeeded();
   await page.locator('#games').screenshot({ path: '/tmp/directory-games-mobile.png' });
   assert.deepEqual(errors, []);
-  console.log('Verified both pages: 8 entries, 4 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
+  console.log('Verified both pages: 9 entries, 4 categories, 3 games, all menu destinations, About link, direct load, refresh, anchors, and layouts at 320–1440px.');
 } finally { await browser.close(); }
