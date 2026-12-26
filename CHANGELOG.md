@@ -19,6 +19,8 @@ and versioned releases follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Changed
 
+- Use the Stacked Naan logo for NAAN in Services on `/projects`.
+
 - Feature Observatory first on `/projects`, illustrate the introduction, and refresh the descriptions and install links.
 
 - Move FishyFishy and Observatory for Syncthing from the homepage to Apps on `/projects`, retaining their install and source links.
